@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
 async function connectDatabase(uri, dbName) {
+  if (!uri) throw new Error('MONGODB_URI is not set');
+
   mongoose.connection.on('disconnected', () => console.warn('MongoDB disconnected'));
   mongoose.connection.on('reconnected', () => console.log('MongoDB reconnected'));
 

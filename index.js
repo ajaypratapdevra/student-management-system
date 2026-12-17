@@ -20,13 +20,15 @@ function connectOnce() {
 
 const app = express();
 
-app.use(async (_req, res, next) => {
+// Only the API needs the database, so the web page loads even if it is down
+app.use(['/api', '/health'], async (_req, res, next) => {
   try {
     await connectOnce();
     next();
   } catch (error) {
     console.error('Database connection failed:', error.message);
-    res.status(503).json({ success: false, error: { message: 'Database is unavailable' } });
+    const message = config.mongodbUri ? 'Database is unavailable' : 'MONGODB_URI is not set';
+    res.status(503).json({ success: false, error: { message } });
   }
 });
 
