@@ -1,0 +1,22 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "description": "Student Management System: Express + MongoDB Atlas, deployable to Google Cloud Run",
+  "main": "server.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env --watch server.js",
+    "smoke": "bash scripts/smoke-test.sh",
+    "test:postman": "npx --yes newman@6 run postman/student-management.postman_collection.json"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.0"
+  }
+}
