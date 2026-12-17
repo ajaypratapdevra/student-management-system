@@ -1,7 +1,7 @@
 const config = require('./src/config/env');
 const { connectDatabase, disconnectDatabase } = require('./src/config/db');
 const Student = require('./src/models/student.model');
-const createApp = require('./src/app');
+const createApp = require('./src/create-app');
 
 async function start() {
   await connectDatabase(config.mongodbUri, config.dbName);
